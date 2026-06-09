@@ -1,0 +1,337 @@
+.cart-page {
+  min-height: 100vh;
+  padding: 8rem 1rem 4rem;
+  background: #f8f6f1;
+  font-size: 2.5rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cart-page h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #5a6b4d;
+  font-size: 2.5rem;
+}
+
+.cart-item {
+  background: white;
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 6px solid #7b8f65;
+
+  transition: 0.3s;
+}
+
+.cart-item:hover {
+  transform: translateY(-3px);
+}
+
+.item-info h3 {
+  color: #4f5d44;
+  margin-bottom: 0.5rem;
+}
+
+.item-info p {
+  color: #666;
+  margin: 0.2rem 0;
+}
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quantity-box button {
+  width: 35px;
+  height: 35px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #7b8f65;
+  color: white;
+
+  font-size: 1.2rem;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.quantity-box button:hover {
+  background: #627250;
+}
+
+.quantity-box span {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.remove-btn {
+  border: none;
+  background: #d9534f;
+  color: white;
+
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.remove-btn:hover {
+  background: #c9302c;
+}
+
+.cart-summary {
+  background: white;
+  border-radius: 20px;
+
+  padding: 2rem;
+  margin-top: 2rem;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.cart-summary h2 {
+  color: #5a6b4d;
+  margin-bottom: 1rem;
+}
+
+.total {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #7b8f65;
+  margin: 1.5rem 0;
+}
+
+.checkout-btn {
+  width: 100%;
+
+  border: none;
+  border-radius: 12px;
+
+  padding: 1rem;
+
+  background: #25D366;
+  color: white;
+
+  font-size: 1rem;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  transform: translateY(-2px);
+  background: #1eb857;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.empty-cart h2 {
+  color: #5a6b4d;
+  margin-bottom: 1rem;
+}
+
+.empty-cart p {
+  color: #777;
+  margin-bottom: 2rem;
+}
+
+.shop-btn {
+  background: #7b8f65;
+  color: white;
+
+  text-decoration: none;
+
+  padding: 1rem 2rem;
+  border-radius: 12px;
+
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.shop-btn:hover {
+  background: #627250;
+}
+
+@media (max-width: 768px) {
+
+  .cart-item {
+
+    flex-direction: column;
+    align-items: flex-start;
+
+  }
+
+  .item-actions {
+
+    width: 100%;
+    justify-content: space-between;
+
+  }
+
+  .cart-page h1 {
+
+    font-size: 2rem;
+
+  }
+
+}
+
+.checkout-form {
+
+  margin-top: 2rem;
+
+  background: white;
+
+  padding: 2rem;
+
+  border-radius: 20px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+
+}
+
+.checkout-form h2 {
+
+  margin-bottom: 1rem;
+
+  color: #5a6b4d;
+
+}
+
+.checkout-form input,
+.checkout-form textarea,
+.checkout-form select {
+
+  width: 100%;
+
+  padding: .9rem;
+
+  margin-bottom: 1rem;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+}
+
+.whatsapp-btn {
+
+  width: 100%;
+
+  border: none;
+
+  background: #25D366;
+
+  color: white;
+
+  padding: 1rem;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  font-size: 1rem;
+
+  font-weight: bold;
+
+}
+
+.whatsapp-btn:hover {
+
+  opacity: .9;
+
+}
+
+.remove-btn {
+
+  background: #dc3545;
+
+  color: white;
+
+  border: none;
+
+  padding: .8rem 1.2rem;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+  transition: .3s;
+
+}
+
+.remove-btn:hover {
+
+  background: #bb2d3b;
+
+}
+
+.quantity-controls {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: .75rem;
+
+  margin: 1rem 0;
+
+}
+
+.quantity-controls button {
+
+  width: 35px;
+
+  height: 35px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #7b8f65;
+
+  color: white;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+}
+
+.quantity-controls span {
+
+  min-width: 30px;
+
+  text-align: center;
+
+  font-weight: bold;
+
+}

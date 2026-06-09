@@ -1,0 +1,42 @@
+<header class="header">
+
+  <div class="container navbar">
+
+    <div
+          class="logo-container"
+          (click)="goHome()"
+        >
+        <img
+          src="logometa.png"
+          alt="Metamorfosis Boutique"
+          class="logo"
+        />Metamorfosis Boutique
+    </div>
+
+    <nav class="nav">
+
+      <button (click)="goHome()">
+        Inicio
+      </button>
+
+      <button (click)="scrollTo('services')">
+        Servicios
+      </button>
+
+      <button (click)="scrollTo('about')">
+        Nosotros
+      </button>
+
+      <button (click)="scrollTo('footer')">
+        Contacto
+      </button>
+
+      <button (click)="goCart()">
+        🛒 {{ cartCount }}
+      </button>
+
+    </nav>
+
+  </div>
+
+</header>

@@ -1,0 +1,86 @@
+<app-header />
+
+<section class="services-hero">
+
+  <div class="container">
+
+    <h1>Nuestros Servicios</h1>
+
+    <p>
+      Soluciones naturales para mejorar tu bienestar integral.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="services-page">
+
+  <div class="container">
+
+    <button
+      class="back-btn"
+      routerLink="/">
+      ← Regresar
+    </button>
+
+    @for(service of services; track service.id) {
+
+      <div class="service-card">
+
+        <div class="service-image">
+
+          <img
+            [src]="service.image"
+            [alt]="service.title"
+          />
+
+        </div>
+
+        <div class="service-content">
+
+          <span class="icon">
+            {{ service.icon }}
+          </span>
+
+          <h2>
+            {{ service.title }}
+          </h2>
+
+          <p class="description">
+            {{ service.longDescription }}
+          </p>
+
+          <div class="benefits">
+
+            <h3>Beneficios</h3>
+
+            <ul>
+
+              @for(benefit of service.benefits; track benefit) {
+
+                <li>
+                  ✓ {{ benefit }}
+                </li>
+
+              }
+
+            </ul>
+
+          </div>
+
+          <button>
+            Solicitar Información
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</section>
+
+<app-footer />

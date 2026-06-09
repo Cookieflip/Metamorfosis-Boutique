@@ -1,0 +1,146 @@
+
+<app-header />
+
+@if(product) {
+
+<section class="product-detail">
+
+  <div class="container">
+
+    <button
+      class="back-btn"
+      routerLink="/productos"
+    >
+      ← Regresar
+    </button>
+
+    <div class="detail-grid">
+
+      <div class="image-section">
+
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+        />
+
+      </div>
+
+      <div class="info-section">
+
+        <span class="category">
+          {{ product.category }}
+        </span>
+
+        <h1>
+          {{ product.name }}
+        </h1>
+
+        <p class="description">
+          {{ product.longDescription }}
+        </p>
+
+        <div class="price">
+          ${{ product.price }} MXN
+        </div>
+
+
+        <div class="quantity-selector">
+
+          <button
+            (click)="quantity = quantity - 1"
+            [disabled]="quantity <= 1"
+          >
+            -
+          </button>
+
+          <span>
+            {{ quantity }}
+          </span>
+
+          <button
+            (click)="quantity = quantity + 1"
+          >
+            +
+          </button>
+
+        </div>
+        <button
+            class="cta-btn"
+            (click)="addToCart()"
+          >
+            Agregar al carrito
+          </button>
+        
+        
+
+        <div class="info-card">
+
+          <h3>
+            Ingredientes
+          </h3>
+
+          <ul>
+
+            @for(item of product.ingredients; track item) {
+
+              <li>{{ item }}</li>
+
+            }
+
+          </ul>
+
+        </div>
+
+        <div class="info-card">
+
+          <h3>
+            Beneficios
+          </h3>
+
+          <ul>
+
+            @for(item of product.benefits; track item) {
+
+              <li>{{ item }}</li>
+
+            }
+
+          </ul>
+
+        </div>
+
+        <div class="info-card">
+
+          <h3>
+            Presentación
+          </h3>
+
+          <p>
+            {{ product.presentation }}
+          </p>
+
+        </div>
+
+        <div class="info-card">
+
+          <h3>
+            Modo de uso
+          </h3>
+
+          <p>
+            {{ product.usage }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+}
+
+<app-footer />

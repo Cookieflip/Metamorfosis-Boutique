@@ -1,0 +1,90 @@
+<app-header />
+
+<section class="products-hero">
+
+  <div class="container">
+
+    <h1>Nuestros Productos Artesanales</h1>
+
+    <p>
+      La boutique ofrece una selección de productos artesanales y naturales cuidadosamente elegidos para brindar una experiencia única a nuestros clientes. Cada artículo refleja la dedicación y el amor por lo hecho a mano, desde joyería hasta decoración para el hogar, pasando por productos de cuidado personal. Nuestra colección está diseñada para aquellos que valoran la autenticidad y la calidad en cada detalle.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="products-section">
+
+  <div class="container">
+
+    <button
+      class="back-btn"
+      routerLink="/">
+      ← Regresar
+    </button>
+
+    <div class="filters">
+
+      @for(category of categories; track category) {
+
+        <button
+          class="filter-btn"
+          [class.active]="selectedCategory === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+
+      }
+
+    </div>
+
+    <div class="products-grid">
+
+      @for(product of filteredProducts; track product.id) {
+
+        <div class="product-card">
+
+          <img
+            [src]="product.image"
+            [alt]="product.name"
+          />
+
+          <div class="product-info">
+
+            <span class="category">
+              {{ product.category }}
+            </span>
+
+            <h3>{{ product.name }}</h3>
+
+            <p>
+              {{ product.description }}
+            </p>
+
+            <div class="product-footer">
+
+              <span class="price">
+                ${{ product.price }} MXN
+              </span>
+
+              <button (click)="goToProduct(product.id)">
+                Ver Más
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<app-footer />

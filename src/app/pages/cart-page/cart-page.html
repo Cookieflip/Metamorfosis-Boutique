@@ -1,0 +1,130 @@
+<app-header />
+
+<section class="cart-page">
+
+  <div class="container">
+
+    <h1>Mi Carrito</h1>
+
+    @for(
+    item of cartService.getItems();
+    track item.product.id
+    ) {
+
+    <div class="cart-item">
+
+        <h3>
+        {{ item.product.name }}
+        </h3>
+
+        <p>
+        Precio:
+        ${{ item.product.price }}
+        </p>
+
+        <div class="quantity-controls">
+
+        <button
+            (click)="cartService.updateQuantity(
+            item.product.id,
+            item.quantity - 1
+            )"
+        >
+            -
+        </button>
+
+        <span>
+            {{ item.quantity }}
+        </span>
+
+        <button
+            (click)="cartService.updateQuantity(
+            item.product.id,
+            item.quantity + 1
+            )"
+        >
+            +
+        </button>
+
+        </div>
+
+        <p>
+        Subtotal:
+        ${{ item.product.price * item.quantity }}
+        </p>
+
+        <button
+        class="remove-btn"
+        (click)="cartService.removeProduct(item.product.id)"
+        >
+        🗑 Eliminar
+        </button>
+
+    </div>
+
+    }
+
+    <h2>
+      Total:
+      ${{ cartService.getTotal() }}
+    </h2>
+    <div class="checkout-form">
+
+        <h2>
+            Datos del pedido
+        </h2>
+
+        <input
+            type="text"
+            placeholder="Nombre completo"
+            [(ngModel)]="customerName"
+        />
+
+        <input
+            type="text"
+            placeholder="Teléfono"
+            [(ngModel)]="phone"
+        />
+
+        <textarea
+            placeholder="Dirección"
+            rows="3"
+            [(ngModel)]="address"
+        ></textarea>
+
+        <textarea
+            placeholder="Referencia"
+            rows="2"
+            [(ngModel)]="reference"
+        ></textarea>
+
+        <select
+            [(ngModel)]="paymentMethod"
+        >
+            <option>
+            Efectivo
+            </option>
+
+            <option>
+            Transferencia
+            </option>
+
+            <option>
+            Tarjeta
+            </option>
+        </select>
+
+        <button
+            class="whatsapp-btn"
+            (click)="sendToWhatsApp()"
+        >
+            Finalizar pedido por WhatsApp
+        </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<app-footer />
